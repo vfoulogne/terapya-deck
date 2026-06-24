@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terapya : stack, planning et avancement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2420;
+    --ink-soft:#2A352F;
+    --paper:#F5F3EE;
+    --paper-warm:#EFEAE0;
+    --sage:#4B6B58;
+    --sage-light:#7C9A82;
+    --clay:#B5773F;
+    --clay-light:#D9A06A;
+    --text-dark:#1F2A24;
+    --text-light:#F5F3EE;
+    --text-muted:#6B7570;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--paper);
+    color:var(--text-dark);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;}
+  .section{padding:90px 8vw;position:relative;}
+  .section-inner{max-width:880px;margin:0 auto;}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(160deg,var(--ink) 0%, var(--ink-soft) 100%);
+    color:var(--text-light);
+    min-height:70vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:8vw;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-eyebrow{
+    font-size:0.8rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--sage-light);
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp 0.8s ease forwards;
+    animation-delay:0.1s;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,5.5vw,4.2rem);
+    line-height:1.08;
+    max-width:780px;
+    color:var(--text-light);
+    opacity:0;
+    animation:fadeUp 0.9s ease forwards;
+    animation-delay:0.25s;
+  }
+  .hero h1 em{font-style:italic;color:var(--clay-light);}
+  .hero p.lede{
+    margin-top:28px;
+    max-width:560px;
+    font-size:1.1rem;
+    color:#C9D2CC;
+    opacity:0;
+    animation:fadeUp 0.9s ease forwards;
+    animation-delay:0.4s;
+  }
+  .hero-toc{
+    margin-top:44px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:fadeUp 0.9s ease forwards;
+    animation-delay:0.55s;
+  }
+  .hero-toc span{
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+    color:#9FB0A6;
+  }
+  .hero-toc span strong{color:var(--clay-light);font-weight:700;}
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* PILLARS */
+  .pillar-label{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage);
+    font-weight:700;
+    margin-bottom:16px;
+  }
+  .part-label{
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:6px;
+  }
+  .dark-band .part-label{color:#8FA399;}
+  .section.light{background:var(--paper);}
+  .section.warm{background:var(--paper-warm);}
+  .section h2{
+    font-size:clamp(1.7rem,3vw,2.4rem);
+    color:var(--text-dark);
+    margin-bottom:20px;
+    max-width:620px;
+  }
+  .section p{max-width:620px;color:#3F473F;font-size:1.02rem;}
+  .section p + p{margin-top:14px;}
+
+  .dark-band{background:var(--ink);color:var(--text-light);}
+  .dark-band h2{color:var(--text-light);}
+  .dark-band p{color:#C9D2CC;}
+  .dark-band .pillar-label{color:var(--clay-light);}
+
+  .feature-grid{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .feature-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:18px 20px;}
+  .feature-card .tag{
+    display:inline-block;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--clay-light);border:1px solid var(--clay-light);border-radius:20px;padding:2px 10px;margin-bottom:10px;
+  }
+  .feature-card p{font-size:0.95rem;margin:0;color:#E4E7E2;}
+
+  /* CAPACITE GRID */
+  .compare{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:8px;overflow:hidden;border:1px solid #DCD6C8;}
+  .compare-col{padding:26px 28px;}
+  .compare-col.no{background:#FAF6EE;}
+  .compare-col.yes{background:#EFF3EE;border-left:1px solid #DCD6C8;}
+  .compare-col h3{font-size:1.05rem;margin-bottom:14px;color:var(--text-dark);}
+  .compare-col ul{list-style:none;}
+  .compare-col li{font-size:0.92rem;padding:7px 0;color:#3F473F;border-top:1px solid rgba(0,0,0,0.06);}
+  .compare-col li:first-child{border-top:none;}
+
+  /* STACK LAYERS */
+  .stack-section{background:var(--ink);color:var(--text-light);padding:100px 8vw 120px;}
+  .stack-section .pillar-label{color:var(--clay-light);}
+  .stack-section h2{color:var(--text-light);max-width:700px;}
+  .stack-section > .section-inner > p.intro{color:#C9D2CC;max-width:600px;margin-top:14px;margin-bottom:32px;}
+  .layers{display:flex;flex-direction:column;gap:10px;max-width:760px;}
+  .layer{
+    display:grid;grid-template-columns:140px 1fr 120px;align-items:center;gap:24px;
+    padding:22px 26px;border-radius:8px;opacity:0;transform:translateX(-12px);animation:layerIn 0.6s ease forwards;
+  }
+  .layer:nth-child(1){animation-delay:0.1s;}
+  .layer:nth-child(2){animation-delay:0.2s;}
+  .layer:nth-child(3){animation-delay:0.3s;}
+  .layer:nth-child(4){animation-delay:0.4s;}
+  @keyframes layerIn{to{opacity:1;transform:translateX(0);}}
+  .layer-name{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;}
+  .layer-role{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.65;}
+  .layer-desc{font-size:0.92rem;color:#E4E7E2;}
+  .layer-4{background:rgba(123,154,130,0.18);border:1px solid rgba(123,154,130,0.4);}
+  .layer-3{background:rgba(123,154,130,0.13);border:1px solid rgba(123,154,130,0.28);}
+  .layer-2{background:rgba(181,119,63,0.16);border:1px solid rgba(181,119,63,0.32);}
+  .layer-1{background:rgba(181,119,63,0.22);border:1px solid rgba(181,119,63,0.45);}
+
+  /* PARCOURS */
+  .parcours-grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .parcours-card{background:#fff;border-radius:10px;padding:26px 24px;border-top:4px solid var(--sage);}
+  .parcours-card.praticien{border-top-color:var(--clay);}
+  .parcours-card.admin{border-top-color:#44504A;}
+  .parcours-card .p-eyebrow{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;font-weight:700;}
+  .parcours-card h3{font-size:1.25rem;margin-bottom:12px;color:var(--text-dark);}
+  .parcours-card p{font-size:0.92rem;color:#3F473F;max-width:none;}
+
+  /* AVANCEMENT BACK-OFFICE */
+  .progress-wrap{margin:36px 0 8px;}
+  .progress-label{display:flex;justify-content:space-between;align-items:baseline;font-size:0.9rem;color:#C9D2CC;margin-bottom:8px;}
+  .progress-label strong{color:#fff;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;}
+  .progress-bar{height:10px;border-radius:6px;background:rgba(255,255,255,0.12);overflow:hidden;}
+  .progress-fill{height:100%;width:75%;background:linear-gradient(90deg,var(--sage),var(--sage-light));border-radius:6px;}
+  .status-grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .status-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:20px;}
+  .status-card .s-icon{font-size:1.3rem;margin-bottom:10px;display:block;}
+  .status-card h4{font-size:0.92rem;color:#fff;margin-bottom:8px;font-weight:700;}
+  .status-card p{font-size:0.86rem;color:#C9D2CC;margin:0;max-width:none;}
+  .todo-box{margin-top:28px;background:rgba(181,119,63,0.12);border:1px solid rgba(181,119,63,0.35);border-radius:8px;padding:20px 24px;}
+  .todo-box h4{color:#fff;font-size:0.88rem;margin-bottom:10px;}
+  .todo-box ul{list-style:none;}
+  .todo-box li{font-size:0.88rem;color:#E4E7E2;padding:4px 0;}
+  .todo-box li::before{content:"→ ";color:var(--clay-light);}
+  .request-box{margin-top:14px;background:rgba(123,154,130,0.14);border:1px solid rgba(123,154,130,0.4);border-radius:8px;padding:16px 22px;}
+  .request-box p{font-size:0.88rem;color:#E4E7E2;margin:0;max-width:none;}
+  .request-box .r-tag{font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--sage-light);font-weight:700;}
+
+  /* RULER */
+  .ruler-wrap{position:relative;margin-top:40px;padding:30px 0 36px;}
+  .ruler{position:relative;height:54px;background:#fff;border-radius:8px;border:1px solid #DCD6C8;}
+  .ruler-divider{position:absolute;top:0;bottom:0;width:1px;background:#E5DFD0;}
+  .ruler-month-label{position:absolute;bottom:-24px;transform:translateX(-50%);font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);}
+  .ruler-today-line{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--clay);}
+  .ruler-today-label{position:absolute;top:-24px;transform:translateX(-50%);font-size:0.68rem;font-weight:700;color:var(--clay);white-space:nowrap;}
+  .ruler-dot{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;}
+  .ruler-dot.done{background:var(--sage);}
+  .ruler-dot.upcoming{background:var(--clay);}
+  .ruler-dot.launch{width:16px;height:16px;background:var(--clay);box-shadow:0 0 0 4px rgba(181,119,63,0.25);}
+
+  /* STEPPED LIST */
+  .steps{margin-top:56px;position:relative;padding-left:28px;border-left:2px solid #DCD6C8;}
+  .step{position:relative;padding:0 0 26px 24px;}
+  .step:last-child{padding-bottom:0;}
+  .step-dot{position:absolute;left:-35px;top:2px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #DCD6C8;}
+  .step.done .step-dot{background:var(--sage);box-shadow:0 0 0 2px var(--sage);}
+  .step.upcoming .step-dot{background:var(--clay);box-shadow:0 0 0 2px var(--clay);}
+  .step.milestone .step-dot{width:18px;height:18px;left:-37px;background:var(--clay);box-shadow:0 0 0 3px rgba(181,119,63,0.3);}
+  .step-date{font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;color:var(--sage);margin-bottom:4px;}
+  .step.upcoming .step-date{color:var(--clay);}
+  .step-title{font-size:1rem;font-weight:600;color:var(--text-dark);margin-bottom:4px;}
+  .step-desc{font-size:0.88rem;color:#5A6760;max-width:560px;}
+  .step.milestone .step-title{font-size:1.25rem;font-family:'Fraunces',serif;}
+
+  /* GANTT */
+  .gantt-wrap{margin-top:56px;}
+  .gantt-title{font-size:0.88rem;font-weight:700;color:var(--text-dark);margin-bottom:18px;}
+  .gantt{display:flex;flex-direction:column;gap:10px;}
+  .gantt-row{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:14px;}
+  .gantt-row-label{font-size:0.84rem;color:#3F473F;font-weight:600;}
+  .gantt-track{position:relative;height:26px;background:#FAF6EE;border-radius:5px;border:1px solid #E5DFD0;}
+  .gantt-bar{position:absolute;top:3px;bottom:3px;border-radius:4px;}
+  .gantt-bar.iteration{background:rgba(75,107,88,0.4);}
+  .gantt-bar.admin{background:rgba(181,119,63,0.35);}
+  .gantt-bar.praticien{background:rgba(181,119,63,0.55);}
+  .gantt-bar.client{background:rgba(181,119,63,0.85);}
+  .gantt-point{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--sage);transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--sage);}
+  .gantt-axis{display:grid;grid-template-columns:140px 1fr;gap:14px;margin-top:6px;}
+  .gantt-axis-labels{position:relative;height:16px;}
+  .gantt-axis-labels span{position:absolute;font-size:0.68rem;color:var(--text-muted);transform:translateX(-50%);}
+
+  .table-scroll{overflow-x:auto;}
+
+  /* DECISIONS DU 24 JUIN */
+  .rule-table{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid #DCD6C8;}
+  .rule-table th,.rule-table td{padding:14px 18px;text-align:left;font-size:0.88rem;border-bottom:1px solid #E5DFD0;}
+  .rule-table th{background:#FAF6EE;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);}
+  .rule-table td{color:#3F473F;}
+  .rule-table tr:last-child td{border-bottom:none;}
+  .rule-table td strong{color:var(--text-dark);}
+
+  .action-list{margin-top:32px;display:flex;flex-direction:column;gap:10px;}
+  .action-item{
+    display:grid;grid-template-columns:24px 1fr;gap:14px;
+    background:#fff;border:1px solid #DCD6C8;border-radius:7px;padding:14px 18px;
+  }
+  .action-item .a-icon{color:var(--sage);font-size:1rem;}
+  .action-item p{font-size:0.92rem;color:#3F473F;margin:0;max-width:none;}
+
+  .openq-grid{margin-top:18px;display:flex;flex-direction:column;gap:12px;}
+  .openq-item{
+    background:rgba(181,119,63,0.08);border:1px solid rgba(181,119,63,0.3);border-radius:7px;padding:14px 18px;
+  }
+  .openq-item .oq-num{font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--clay);margin-bottom:4px;display:block;}
+  .openq-item p{font-size:0.92rem;color:#3F473F;margin:0;max-width:none;}
+
+  /* COUT INFRA (dans stack-section) */
+  .cost-table{width:100%;border-collapse:collapse;margin-top:20px;}
+  .cost-table th,.cost-table td{padding:11px 16px;text-align:left;font-size:0.86rem;border-bottom:1px solid rgba(255,255,255,0.12);color:#E4E7E2;}
+  .cost-table th{color:#fff;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;border-bottom:2px solid var(--clay-light);}
+  .cost-table tr.total td{font-weight:700;color:#fff;border-bottom:none;}
+  .cost-caption{font-size:0.85rem;color:#C9D2CC;margin-top:14px;max-width:600px;}
+  .keymsg-box{margin-top:32px;background:rgba(123,154,130,0.12);border:1px solid rgba(123,154,130,0.35);border-radius:8px;padding:20px 24px;}
+  .keymsg-box p{font-size:0.92rem;color:#E4E7E2;margin:0;max-width:none;}
+
+  /* VIGILANCE (section finale) */
+  .vigil-section{background:var(--paper-warm);}
+  .vigil-grid{margin-top:36px;display:flex;flex-direction:column;gap:14px;}
+  .vigil-item{
+    display:grid;grid-template-columns:34px 1fr;gap:16px;
+    background:#fff;border:1px solid #E5DFD0;border-radius:8px;padding:18px 20px;
+  }
+  .vigil-item .v-icon{font-size:1.2rem;}
+  .vigil-item h4{font-size:0.96rem;color:var(--text-dark);margin-bottom:5px;}
+  .vigil-item p{font-size:0.9rem;color:#3F473F;margin:0;max-width:none;}
+
+  @media (max-width:720px){
+    .feature-grid{grid-template-columns:1fr;}
+    .compare{grid-template-columns:1fr;}
+    .compare-col.yes{border-left:none;border-top:1px solid #DCD6C8;}
+    .layer{grid-template-columns:1fr;text-align:left;gap:6px;}
+    .layer-role{order:-1;}
+    .parcours-grid{grid-template-columns:1fr;}
+    .status-grid{grid-template-columns:1fr;}
+    .ruler-month-label{display:none;}
+    .gantt-row{grid-template-columns:90px 1fr;}
+    .gantt-axis{grid-template-columns:90px 1fr;}
+    .gantt-row-label{font-size:0.72rem;}
+    .vigil-item{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Terapya, point d'avancement</div>
+    <h1>Construire une fois.<br><em>Construire juste.</em></h1>
+    <p class="lede">Pourquoi notre stack technique est le bon choix, où en est le projet, et ce qu'il reste à surveiller jusqu'au lancement.</p>
+    <div class="hero-toc">
+      <span><strong>01</strong> Le choix technique</span>
+      <span><strong>02</strong> Planning &amp; avancement</span>
+      <span><strong>03</strong> Les parcours</span>
+      <span><strong>04</strong> Points de vigilance</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PARTIE 1 : ARGUMENTAIRE STACK ══════════════════ -->
+
+  <section class="section light">
+    <div class="section-inner">
+      <div class="part-label">Partie 1 : le choix technique</div>
+      <div class="pillar-label">01. Stabilité</div>
+      <h2>Un socle éprouvé, pas un pari</h2>
+      <p>Next.js, Supabase, Vercel et Stripe ne sont pas des outils expérimentaux : ce sont les briques utilisées aujourd'hui par des plateformes qui gèrent des millions de réservations, de paiements et de comptes utilisateurs chaque jour, dans tous les secteurs.</p>
+      <p>Concrètement, ça veut dire qu'on ne découvre pas les limites de l'outil en même temps que nos clients. Les problèmes qu'on peut rencontrer ont déjà été résolus par d'autres avant nous, et les solutions sont documentées.</p>
+    </div>
+  </section>
+
+  <section class="section dark-band">
+    <div class="section-inner">
+      <div class="pillar-label">02. Évolutivité</div>
+      <h2>Une base qui s'agrandit, qui ne se reconstruit pas</h2>
+      <p>Chaque nouvelle fonctionnalité s'ajoute sur la base existante, sans tout reprendre depuis le début. Ce qui compte pour Terapya, ce n'est pas seulement ce qu'on lance en septembre : c'est tout ce qui vient après.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="tag">déjà construit</span>
+          <p><strong>Heatmap d'affluence</strong> : une carte où la couleur indique l'intensité d'usage, du froid au chaud, pour voir d'un coup d'œil quels créneaux et quelles cabines sont les plus demandés. Déjà fonctionnelle à l'écran dans le tableau de bord admin.</p>
+        </div>
+        <div class="feature-card">
+          <span class="tag">potentiellement intégrable</span>
+          <p>Connexion avec des outils tiers (ex. Jalia) : une clé API existe déjà pour ce type d'intégration, donc c'est techniquement faisable le jour où le besoin sera confirmé</p>
+        </div>
+        <div class="feature-card">
+          <span class="tag">techniquement prêt</span>
+          <p>Gestion des casiers déjà fonctionnelle. Le sélecteur multi-centres existe déjà dans l'interface admin : ouvrir un nouveau site est une extension de configuration, pas une reconstruction</p>
+        </div>
+        <div class="feature-card">
+          <span class="tag">fondation actuelle</span>
+          <p>Parcours client, parcours praticien et parcours administrateur, déjà posés pour accueillir la suite (détail en partie 3)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section warm">
+    <div class="section-inner">
+      <div class="pillar-label">03. Capacité technique</div>
+      <h2>Faire ce dont Terapya a vraiment besoin, pas ce qu'un outil permet</h2>
+      <p>La différence se joue sur la logique métier réelle de Terapya : attribution automatique de cabine, dépôt Stripe lié à une réservation précise, deux parcours de booking distincts, back-office avec règles d'accès et de gestion. Ce sont des enchaînements de règles, pas des formulaires simples.</p>
+      <div class="compare">
+        <div class="compare-col no">
+          <h3>Un outil no-code généraliste</h3>
+          <ul>
+            <li>Pensé pour des cas standards</li>
+            <li>Butte sur les enchaînements de règles métier</li>
+            <li>Chaque cas particulier = contournement</li>
+            <li>Aucune garantie sur les cas limites (double réservation, annulation, no-show)</li>
+          </ul>
+        </div>
+        <div class="compare-col yes">
+          <h3>Un développeur sur notre stack</h3>
+          <ul>
+            <li>Construit exactement la règle qu'on décrit</li>
+            <li>Anticipe les cas limites avant qu'ils arrivent en production</li>
+            <li>Code lisible, qui peut être repris ou audité</li>
+            <li>Capacité technique qui grandit avec le projet</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack-section">
+    <div class="section-inner">
+      <div class="pillar-label">Le stack, expliqué simplement</div>
+      <h2>Quatre couches, chacune avec un rôle précis</h2>
+      <p class="intro">Pas besoin d'être technique pour comprendre ce qui fait tourner Terapya. Voici les quatre couches, du fondement jusqu'à la surface visible.</p>
+
+      <p style="color:#C9D2CC;max-width:600px;margin-bottom:14px;"><strong style="color:#fff;">Pourquoi Next.js ?</strong> C'est le standard actuel pour ce type d'application : il permet de gérer dans un seul projet à la fois la partie publique du site (rapide, bien référencée sur Google) et la partie connectée (réservation, espace praticien), sans dupliquer le travail. C'est aussi l'outil le plus répandu chez les développeurs aujourd'hui, ce qui veut dire qu'on n'est jamais bloqués si on doit faire appel à quelqu'un d'autre en plus de notre dev actuel.</p>
+      <p style="color:#C9D2CC;max-width:600px;margin-bottom:50px;"><strong style="color:#fff;">Pourquoi Vercel ?</strong> C'est la plateforme créée par les mêmes équipes que Next.js : la compatibilité est garantie à 100 %, sans réglage à faire. Chaque mise à jour du code est mise en ligne automatiquement, et l'application s'adapte seule si le nombre de visiteurs augmente, par exemple lors d'un pic de réservations. Le détail du coût d'infrastructure est présenté ci-dessous.</p>
+
+      <div class="layers">
+        <div class="layer layer-1">
+          <div><div class="layer-name">Supabase</div><div class="layer-role">Fondation</div></div>
+          <div class="layer-desc">Le coffre-fort qui stocke toutes les données : réservations, comptes praticiens, créneaux, historique. Tout repose là-dessus.</div>
+        </div>
+        <div class="layer layer-2">
+          <div><div class="layer-name">Stripe</div><div class="layer-role">Paiements</div></div>
+          <div class="layer-desc">Le système de paiement sécurisé, utilisé par des centaines de milliers d'entreprises dans le monde pour encaisser sans risque.</div>
+        </div>
+        <div class="layer layer-3">
+          <div><div class="layer-name">Next.js</div><div class="layer-role">Structure</div></div>
+          <div class="layer-desc">Le moteur qui fait fonctionner l'application : les écrans, les parcours, ce que voient les clients et les praticiens.</div>
+        </div>
+        <div class="layer layer-4">
+          <div><div class="layer-name">Vercel</div><div class="layer-role">Hébergement</div></div>
+          <div class="layer-desc">La maison qui héberge l'application en ligne, disponible et rapide partout, à toute heure.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:64px;">
+        <div class="pillar-label" style="margin-bottom:6px;">Choix d'hébergement : Vercel et Supabase</div>
+        <h3 style="font-size:1.2rem;color:#fff;margin-bottom:10px;">Estimation du coût d'infrastructure mensuel</h3>
+        <div class="table-scroll"><table class="cost-table">
+          <thead>
+            <tr><th>Composant</th><th>Rôle</th><th>Coût mensuel estimé</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vercel</td>
+              <td>Hébergement de l'application (front et logique métier)</td>
+              <td>40 à 50 €</td>
+            </tr>
+            <tr>
+              <td>Supabase</td>
+              <td>Base de données, authentification, stockage des fichiers</td>
+              <td>25 €</td>
+            </tr>
+            <tr class="total">
+              <td>Total</td>
+              <td></td>
+              <td>~65 à 75 €/mois</td>
+            </tr>
+          </tbody>
+        </table></div>
+        <p class="cost-caption">Cette estimation est calculée sur les volumes actuels visés : 200 praticiens actifs, 100 clients réservant par mois, entre 1500 et 2000 créneaux réservés par mois. À ce stade de volume, les deux plateformes restent largement dans leurs paliers d'entrée. Le coût n'augmentera significativement que si l'activité se multiplie par 10 ou plus.</p>
+
+        <h3 style="font-size:1.1rem;color:#fff;margin-top:36px;margin-bottom:10px;">Pourquoi Vercel plutôt qu'un autre hébergeur</h3>
+        <div class="table-scroll"><table class="cost-table">
+          <thead>
+            <tr><th>Critère</th><th>Vercel</th><th>Alternatives (Netlify, Railway)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Compatibilité technique</td>
+              <td>Conçu par les créateurs mêmes de la technologie utilisée pour construire Terapya, Next.js, avec une intégration native et sans contournement technique</td>
+              <td>Compatible mais via adaptation, moins fluide</td>
+            </tr>
+            <tr>
+              <td>Vitesse de mise en marché</td>
+              <td>Déploiement quasi automatique, l'équipe technique gagne du temps sur la mise en ligne des fonctionnalités</td>
+              <td>Configuration plus lourde</td>
+            </tr>
+            <tr>
+              <td>Visibilité avant mise en ligne</td>
+              <td>Permet de visualiser chaque nouvelle fonctionnalité avant qu'elle soit accessible aux utilisateurs finaux, donc une validation produit plus sûre</td>
+              <td>Fonctionnalité équivalente mais moins mature</td>
+            </tr>
+            <tr>
+              <td>Coût à ce stade de développement</td>
+              <td>Maîtrisable avec une bonne organisation des livraisons</td>
+              <td>Pas d'avantage de coût significatif qui justifierait de changer d'écosystème</td>
+            </tr>
+          </tbody>
+        </table></div>
+
+        <div class="keymsg-box">
+          <p><strong style="color:#fff;">Message clé :</strong> le choix de Vercel découle directement du choix technologique fait pour construire la plateforme, Next.js. C'est la combinaison qui offre le meilleur rapport rapidité de développement, fiabilité et coût à ce stade. Le coût d'infrastructure total reste maîtrisé et prévisible, autour de 70 €/mois, pour le volume d'activité actuel. La principale variable de risque budgétaire n'est pas le choix de l'hébergeur, mais l'organisation du rythme de déploiement, déjà cadrée avec l'équipe technique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PARTIE 2 : RÉTROPLANNING ET EXISTANT ══════════════════ -->
+
+  <section class="section warm">
+    <div class="section-inner">
+      <div class="part-label">Partie 2 : planning et avancement</div>
+      <div class="pillar-label">04. Calendrier de lancement</div>
+      <h2>Du cadrage au lancement, étape par étape</h2>
+      <p>Le projet suit une trajectoire claire depuis le 17 mai, avec un objectif : la sortie du MVP le 15 septembre.</p>
+
+      <div class="ruler-wrap">
+        <div class="ruler">
+          <div class="ruler-divider" style="left:11.57%;"></div>
+          <div class="ruler-divider" style="left:36.36%;"></div>
+          <div class="ruler-divider" style="left:61.98%;"></div>
+          <div class="ruler-divider" style="left:87.60%;"></div>
+
+          <div class="ruler-month-label" style="left:5.8%;">Mai</div>
+          <div class="ruler-month-label" style="left:24%;">Juin</div>
+          <div class="ruler-month-label" style="left:49.2%;">Juillet</div>
+          <div class="ruler-month-label" style="left:74.8%;">Août</div>
+          <div class="ruler-month-label" style="left:93.8%;">Sept.</div>
+
+          <div class="ruler-today-line" style="left:31.4%;"></div>
+          <div class="ruler-today-label" style="left:31.4%;">Aujourd'hui</div>
+
+          <div class="ruler-dot done" style="left:0%;" title="17 mai"></div>
+          <div class="ruler-dot done" style="left:11.57%;" title="31 mai"></div>
+          <div class="ruler-dot done" style="left:30.58%;" title="23 juin"></div>
+          <div class="ruler-dot upcoming" style="left:41.32%;" title="6 juillet"></div>
+          <div class="ruler-dot upcoming" style="left:47.11%;" title="13 juillet"></div>
+          <div class="ruler-dot upcoming" style="left:64.46%;" title="3 août"></div>
+          <div class="ruler-dot upcoming" style="left:76.03%;" title="17 août"></div>
+          <div class="ruler-dot upcoming" style="left:81.82%;" title="24 août"></div>
+          <div class="ruler-dot upcoming" style="left:88.43%;" title="1 septembre"></div>
+          <div class="ruler-dot launch" style="left:100%;" title="15 septembre, MVP"></div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step done">
+          <div class="step-dot"></div>
+          <div class="step-date">17 mai</div>
+          <div class="step-title">Lancement du projet</div>
+          <div class="step-desc">Premier point visio avec le développeur (Maxime), cadré par le chef de projet (Vincent).</div>
+        </div>
+        <div class="step done">
+          <div class="step-dot"></div>
+          <div class="step-date">31 mai</div>
+          <div class="step-title">Première version (v0)</div>
+          <div class="step-desc">Construite sur la base du cahier des charges, des workflows et du travail déjà réalisé sur Lovable par le fondateur (Olivier).</div>
+        </div>
+        <div class="step done">
+          <div class="step-dot"></div>
+          <div class="step-date">23 juin</div>
+          <div class="step-title">Cadrage du cœur technique</div>
+          <div class="step-desc">Requêtes transmises au dev sur les fondations techniques à mettre en place.</div>
+        </div>
+        <div class="step upcoming">
+          <div class="step-dot"></div>
+          <div class="step-date">6 juillet</div>
+          <div class="step-title">Premier livrable fonctionnel</div>
+          <div class="step-desc">Première version testable remise par le développeur.</div>
+        </div>
+        <div class="step upcoming">
+          <div class="step-dot"></div>
+          <div class="step-date">13 juillet</div>
+          <div class="step-title">Revue du premier livrable</div>
+          <div class="step-desc">Critique du livrable et compte-rendu transmis au dev pour la suite.</div>
+        </div>
+        <div class="step upcoming">
+          <div class="step-dot"></div>
+          <div class="step-date">3 août</div>
+          <div class="step-title">Recette interne</div>
+          <div class="step-desc">Premier test du produit par l'équipe projet : Maxime, Vincent et Olivier, avant d'ouvrir aux panels utilisateurs externes.</div>
+        </div>
+        <div class="step upcoming">
+          <div class="step-dot"></div>
+          <div class="step-date">17 août</div>
+          <div class="step-title">Ouverture du panel Admin</div>
+          <div class="step-desc">Premiers retours utilisateurs côté administration.</div>
+        </div>
+        <div class="step upcoming">
+          <div class="step-dot"></div>
+          <div class="step-date">24 août</div>
+          <div class="step-title">Ouverture du panel Praticiens</div>
+          <div class="step-desc">Le panel Admin se poursuit en parallèle.</div>
+        </div>
+        <div class="step upcoming">
+          <div class="step-dot"></div>
+          <div class="step-date">1 septembre</div>
+          <div class="step-title">Ouverture du panel Clients / Grand Public</div>
+          <div class="step-desc">Le panel Praticiens se poursuit en parallèle.</div>
+        </div>
+        <div class="step upcoming milestone">
+          <div class="step-dot"></div>
+          <div class="step-date">15 septembre</div>
+          <div class="step-title">Sortie du MVP</div>
+          <div class="step-desc">Lancement public de la plateforme.</div>
+        </div>
+      </div>
+
+      <div class="gantt-wrap">
+        <div class="gantt-title">Vue rapprochée, août à septembre</div>
+        <div class="gantt">
+          <div class="gantt-row">
+            <div class="gantt-row-label">Itération MVP</div>
+            <div class="gantt-track"><div class="gantt-bar iteration" style="left:0%;width:66.7%;"></div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-row-label">Recette interne</div>
+            <div class="gantt-track"><div class="gantt-point" style="left:4.4%;"></div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-row-label">Panel Admin</div>
+            <div class="gantt-track"><div class="gantt-bar admin" style="left:35.6%;width:64.4%;"></div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-row-label">Panel Praticiens</div>
+            <div class="gantt-track"><div class="gantt-bar praticien" style="left:51.1%;width:48.9%;"></div></div>
+          </div>
+          <div class="gantt-row">
+            <div class="gantt-row-label">Panel Clients</div>
+            <div class="gantt-track"><div class="gantt-bar client" style="left:68.9%;width:31.1%;"></div></div>
+          </div>
+        </div>
+        <div class="gantt-axis">
+          <div></div>
+          <div class="gantt-axis-labels">
+            <span style="left:0%;">1 août</span>
+            <span style="left:35.6%;">17 août</span>
+            <span style="left:68.9%;">1 sept.</span>
+            <span style="left:100%;">15 sept.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark-band">
+    <div class="section-inner">
+      <div class="pillar-label">05. Où en est le back-office aujourd'hui</div>
+      <h2>L'essentiel est déjà visible et navigable</h2>
+      <p>Sur les 14 pages prévues pour le back-office admin, 11 sont déjà construites et fonctionnelles à l'écran.</p>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span><strong>75%</strong> du périmètre de lancement déjà visible</span>
+          <span>11 / 14 pages</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-card">
+          <span class="s-icon">✅</span>
+          <h4>Déjà opérationnel</h4>
+          <p>Tableau de bord avec indicateurs en direct, heatmap d'affluence, alertes, planning des cabines, validation des praticiens, journal de toutes les actions, gestion des casiers, événements, catalogue de forfaits.</p>
+        </div>
+        <div class="status-card">
+          <span class="s-icon">🟡</span>
+          <h4>Visible, pas encore activé</h4>
+          <p>Certains boutons (modifier une fiche, exporter un fichier, encaisser un paiement) sont déjà à l'écran mais ne déclenchent pas encore l'action : il reste à construire ce qu'il y a « derrière le bouton ».</p>
+        </div>
+        <div class="status-card">
+          <span class="s-icon">🔜</span>
+          <h4>Prévu pour une étape suivante</h4>
+          <p>Boutique &amp; Tisanerie, et une partie de l'espace Équipe : prévus après le lancement, pas nécessaires au démarrage.</p>
+        </div>
+      </div>
+
+      <div class="todo-box">
+        <h4>Ce qu'il reste à faire avant le lancement</h4>
+        <ul>
+          <li>Connecter l'interface aux données réelles du centre (aujourd'hui, ce sont des exemples de démonstration)</li>
+          <li>Construire les formulaires de modification (praticiens, forfaits, événements)</li>
+          <li>Activer les exports déjà visibles à l'écran (CSV, PDF, Excel)</li>
+        </ul>
+      </div>
+
+      <div class="request-box">
+        <span class="r-tag">À demander au prochain point avec le dev</span>
+        <p style="margin-top:6px;">Intégrer <strong>Visites &amp; Adhésions</strong> dès le lancement du MVP, plutôt que de le laisser en V2. Ce module passe donc de « placeholder » à « à cadrer pour le démarrage ».</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section warm">
+    <div class="section-inner">
+      <div class="pillar-label">06. Décisions du point du 24 juin</div>
+      <h2>Précisions produit et prochaines actions, suite à l'échange Olivier et Vincent</h2>
+      <p>Une règle métier a été clarifiée sur la gestion des annulations, plusieurs actions ont été identifiées pour le dev, et deux questions restent à trancher avant le prochain point.</p>
+
+      <h3 style="font-size:1rem;margin-top:36px;margin-bottom:4px;color:var(--text-dark);">Règle précisée : annulations dans les 48h avant le rendez-vous</h3>
+      <p style="font-size:0.9rem;">Trois cas distincts, selon qui annule quoi.</p>
+      <div class="table-scroll"><table class="rule-table">
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>Le cabinet est libéré ?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Le <strong>client</strong> annule son rendez-vous</td>
+            <td>Le praticien choisit de le libérer ou non</td>
+          </tr>
+          <tr>
+            <td>Le <strong>praticien</strong> annule le rendez-vous d'un client</td>
+            <td>Le praticien choisit de le libérer ou non</td>
+          </tr>
+          <tr>
+            <td>La <strong>réservation</strong> du cabinet elle-même est annulée (créneau bloqué par le praticien)</td>
+            <td>Automatique : le rendez-vous est annulé et le cabinet redevient disponible</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h3 style="font-size:1rem;margin-top:40px;margin-bottom:4px;color:var(--text-dark);">Actions identifiées pour le dev</h3>
+      <div class="action-list">
+        <div class="action-item">
+          <span class="a-icon">→</span>
+          <p>Récupérer les données des cabinets des deux centres</p>
+        </div>
+        <div class="action-item">
+          <span class="a-icon">→</span>
+          <p>Récupérer l'accès au domaine terapya.fr</p>
+        </div>
+        <div class="action-item">
+          <span class="a-icon">→</span>
+          <p>Pour un praticien qui ne se connecte pas via Google OAuth, ajouter un bouton dédié pour connecter son calendrier</p>
+        </div>
+        <div class="action-item">
+          <span class="a-icon">→</span>
+          <p>Maximiser l'automatisation des procédures admin, notamment Adhésions et Visites : l'admin suit chaque étape d'enrôlement depuis l'application via une timeline dédiée, mais chaque étape garde une validation humaine, pas une validation automatique</p>
+        </div>
+        <div class="action-item">
+          <span class="a-icon">→</span>
+          <p>Trancher le développement marketing et la valorisation du service, pour pouvoir poser un business plan</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1rem;margin-top:40px;margin-bottom:4px;color:var(--text-dark);">Deux questions ouvertes, à trancher par Vincent</h3>
+      <div class="openq-grid">
+        <div class="openq-item">
+          <span class="oq-num">Question 1</span>
+          <p>Comment transférer l'ensemble des praticiens de Cobot vers l'application Terapya ?</p>
+        </div>
+        <div class="openq-item">
+          <span class="oq-num">Question 2</span>
+          <p>Comment intégrer les praticiens qui proposent aussi leurs services ailleurs que chez Terapya, dans un autre cabinet ?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PARTIE 3 : LES PARCOURS ══════════════════ -->
+
+  <section class="section light">
+    <div class="section-inner">
+      <div class="part-label">Partie 3 : les parcours</div>
+      <div class="pillar-label">07. Trois parcours, déjà posés</div>
+      <h2>Chaque utilisateur a son propre chemin, pensé dès le départ</h2>
+      <p>Client, praticien, administrateur : ce ne sont pas des détails ajoutés en cours de route, ce sont les trois fondations sur lesquelles vient se brancher tout le reste, qu'il s'agisse de la heatmap, des casiers ou de futures intégrations.</p>
+      <div class="parcours-grid">
+        <div class="parcours-card client">
+          <div class="p-eyebrow">Parcours A</div>
+          <h3>Client</h3>
+          <p>Il trouve un praticien (par pratique, problématique ou recherche libre), choisit une prestation et un créneau, et réserve en trois clics. Une cabine libre lui est attribuée automatiquement, un acompte de 25€ sécurise la réservation, et un email récapitule tout. Annulation gratuite jusqu'à 48h avant.</p>
+        </div>
+        <div class="parcours-card praticien">
+          <div class="p-eyebrow">Parcours B</div>
+          <h3>Praticien</h3>
+          <p>Il s'inscrit, fournit ses justificatifs (assurance, formation), et son compte est validé par l'admin avant d'apparaître dans l'annuaire. Il configure ensuite ses prestations et ses disponibilités, puis gère son agenda : rendez-vous pris par des clients ou réservations qu'il effectue lui-même dans une cabine libre.</p>
+        </div>
+        <div class="parcours-card admin">
+          <div class="p-eyebrow">Back-office</div>
+          <h3>Administrateur</h3>
+          <p>Il pilote les deux centres depuis un tableau de bord unique : occupation des cabines, validation des praticiens, forfaits et paiements, casiers, événements, et la traçabilité complète de chaque action.</p>
+        </div>
+      </div>
+
+
+    </div>
+
+    <style>
+.parcours-embed * { box-sizing: border-box; margin: 0; padding: 0; }.parcours-embed {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f4f0;
+      color: #1a2e25;
+      padding: 40px 24px 80px;
+    }.parcours-embed header {
+      text-align: center;
+      margin-bottom: 48px;
+    }.parcours-embed header h1 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #1a2e25;
+      opacity: 0.5;
+      margin-bottom: 8px;
+    }.parcours-embed header h2 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1a2e25;
+    }.parcours-embed .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }.parcours-embed /* ── Column ── */
+    .col { display: flex; flex-direction: column; gap: 0; }.parcours-embed .col-header {
+      border-radius: 14px 14px 0 0;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }.parcours-embed .col-header .icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      background: rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }.parcours-embed .col-header .title { font-size: 15px; font-weight: 700; color: #fff; }.parcours-embed .col-header .sub { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 1px; }.parcours-embed /* Client — vert */
+    .client .col-header { background: #1f4a3c; }.parcours-embed .client .node { border-left: 3px solid #1f4a3c; }.parcours-embed .client .node-title { color: #1f4a3c; }.parcours-embed .client .badge { background: #e8f0ec; color: #1f4a3c; }.parcours-embed .client .connector { border-left: 2px dashed #1f4a3c33; }.parcours-embed /* Praticien — olive */
+    .praticien .col-header { background: #4a6741; }.parcours-embed .praticien .node { border-left: 3px solid #4a6741; }.parcours-embed .praticien .node-title { color: #4a6741; }.parcours-embed .praticien .badge { background: #edf0e8; color: #4a6741; }.parcours-embed .praticien .connector { border-left: 2px dashed #4a674133; }.parcours-embed /* Admin — ardoise */
+    .admin .col-header { background: #2c3e35; }.parcours-embed .admin .node { border-left: 3px solid #2c3e35; }.parcours-embed .admin .node-title { color: #2c3e35; }.parcours-embed .admin .badge { background: #e8ebe9; color: #2c3e35; }.parcours-embed .admin .connector { border-left: 2px dashed #2c3e3533; }.parcours-embed /* ── Nodes ── */
+    .nodes {
+      background: #fff;
+      border-radius: 0 0 14px 14px;
+      padding: 4px 16px 20px;
+      display: flex;
+      flex-direction: column;
+    }.parcours-embed .section-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9aaa9f;
+      padding: 18px 0 8px 4px;
+    }.parcours-embed .node {
+      background: #fafaf8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 2px;
+      position: relative;
+    }.parcours-embed .node-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }.parcours-embed .node-desc {
+      font-size: 11.5px;
+      color: #5a7060;
+      line-height: 1.5;
+    }.parcours-embed .badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }.parcours-embed .connector {
+      height: 16px;
+      margin-left: 20px;
+    }.parcours-embed /* Arrow between nodes */
+    .arrow {
+      text-align: center;
+      font-size: 14px;
+      color: #c0ccc4;
+      margin: 2px 0;
+      line-height: 1;
+    }.parcours-embed /* Special nodes */
+    .node.decision {
+      background: #fff9f0;
+      border-left-color: #e8a44a !important;
+    }.parcours-embed .node.decision .node-title { color: #b87a1e !important; }.parcours-embed .node.terminal {
+      background: #f0f7f3;
+      opacity: 0.8;
+    }.parcours-embed .node.critical {
+      background: #fff;
+      box-shadow: 0 0 0 1.5px currentColor;
+    }.parcours-embed /* Legend */
+    .legend {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      background: #fff;
+      border-radius: 12px;
+    }.parcours-embed .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #5a7060;
+    }.parcours-embed .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }.parcours-embed /* Parcours B highlight */
+    .node.parcours-b {
+      background: #fff8e8;
+      border-left-color: #d4a43a !important;
+    }.parcours-embed .node.parcours-b .node-title { color: #a07820 !important; }
+  
+    </style>
+    <div class="parcours-embed" style="max-width:1200px;margin:40px auto 0;padding:0 1vw;">
+
+
+<header>
+  <h1>Terapya</h1>
+  <h2>Parcours utilisateurs — MVP</h2>
+</header>
+
+<div class="grid">
+
+  <!-- ══════════════════════ CLIENT ══════════════════════ -->
+  <div class="col client">
+    <div class="col-header">
+      <div class="icon">👤</div>
+      <div>
+        <div class="title">Client final</div>
+        <div class="sub">Parcours A — Réservation</div>
+      </div>
+    </div>
+    <div class="nodes">
+
+      <div class="section-label">Découverte</div>
+
+      <div class="node">
+        <div class="node-title">Homepage / Accueil</div>
+        <div class="node-desc">Barre de recherche 3-en-1 : pratique, praticien, problématique · Sélecteur de centre (10e / 11e)</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Résultats & Annuaire</div>
+        <div class="node-desc">Liste filtrée par catégorie (Pratiques / Problématiques / Populations) · Chips de filtres rapides</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Fiche praticien</div>
+        <div class="node-desc">Bio, prestations, tarifs, créneaux disponibles · SSR Next.js — indexé Google</div>
+      </div>
+
+      <div class="section-label">Inscription / Connexion</div>
+
+      <div class="node decision">
+        <div class="node-title">Compte existant ?</div>
+        <div class="node-desc">Oui → Connexion · Non → Inscription (nom, prénom, email, tél, date de naissance)</div>
+      </div>
+
+      <div class="section-label">Réservation (3 clics)</div>
+
+      <div class="node critical">
+        <span class="badge">Cœur MVP</span>
+        <div class="node-title">Choix de la prestation</div>
+        <div class="node-desc">Sélection intitulé + durée + tarif définis par le praticien</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Choix du jour & créneau</div>
+        <div class="node-desc">Disponibilités du praticien · Granularité 5 min · Vue semaine</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node critical">
+        <span class="badge">Cœur MVP</span>
+        <div class="node-title">Attribution automatique de cabine</div>
+        <div class="node-desc">Algo : 1re cabine libre compatible · Anti-chevauchement sur la durée de la prestation</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Acompte 25 € — Stripe</div>
+        <div class="node-desc">Stripe Payment Intent · Solde réglé en cabinet · Annulation gratuite jusqu'à 48h avant</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node terminal">
+        <div class="node-title">Confirmation & Email récap</div>
+        <div class="node-desc">Date · Heure · Praticien · Prestation · Tarif · Cabine · Centre</div>
+      </div>
+
+      <div class="section-label">Gestion</div>
+
+      <div class="node">
+        <div class="node-title">Mes rendez-vous</div>
+        <div class="node-desc">Liste RDV à venir et passés</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Modifier / Annuler</div>
+        <div class="node-desc">Règle 48h · Remboursement acompte si délai respecté</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════ PRATICIEN ══════════════════════ -->
+  <div class="col praticien">
+    <div class="col-header">
+      <div class="icon">🧘</div>
+      <div>
+        <div class="title">Praticien</div>
+        <div class="sub">Parcours B — Gestion &amp; réservation manuelle</div>
+      </div>
+    </div>
+    <div class="nodes">
+
+      <div class="section-label">Onboarding</div>
+
+      <div class="node">
+        <div class="node-title">Inscription praticien</div>
+        <div class="node-desc">Nom, prénom, email, tél · RC Pro · Justificatifs formation · Signature électronique</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node decision">
+        <div class="node-title">Validation par l'admin</div>
+        <div class="node-desc">Documents vérifiés → Compte activé · Compte visible dans l'annuaire</div>
+      </div>
+
+      <div class="section-label">Configuration du profil</div>
+
+      <div class="node">
+        <div class="node-title">Profil public</div>
+        <div class="node-desc">Photo, bio, spécialité, tags (Pratiques / Problématiques / Populations)</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node critical">
+        <span class="badge">Structurant</span>
+        <div class="node-title">Mes prestations</div>
+        <div class="node-desc">Création : intitulé + durée + tarif + catégorie · Donnée d'entrée de l'algo cabine</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Mes disponibilités</div>
+        <div class="node-desc">Créneaux récurrents (jours/heures) + fermetures ponctuelles · 8h–22h</div>
+      </div>
+
+      <div class="section-label">Activité quotidienne</div>
+
+      <div class="node">
+        <div class="node-title">Mon agenda</div>
+        <div class="node-desc">Vue jour / semaine · RDV Parcours A (client) et Parcours B (manuel) distingués</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node parcours-b">
+        <span class="badge">Parcours B</span>
+        <div class="node-title">Réserver un cabinet manuellement</div>
+        <div class="node-desc">Choisir une cabine disponible parmi les libres · Blocage immédiat dans le planning global</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Notification RDV reçu</div>
+        <div class="node-desc">Email + push à chaque nouvelle réservation client · Alerte créneaux libérés</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Gérer / annuler un RDV</div>
+        <div class="node-desc">Modification avec règles définies par le praticien · Notification client automatique</div>
+      </div>
+
+      <div class="section-label">Compte & Forfaits</div>
+
+      <div class="node">
+        <div class="node-title">Forfait d'heures</div>
+        <div class="node-desc">Achat via Stripe Checkout · Solde décrémenté à chaque réservation</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node terminal">
+        <div class="node-title">Documents & Sécurité</div>
+        <div class="node-desc">Upload RC Pro · Notifications · Sécurité compte</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════ ADMIN ══════════════════════ -->
+  <div class="col admin">
+    <div class="col-header">
+      <div class="icon">⚙️</div>
+      <div>
+        <div class="title">Admin</div>
+        <div class="sub">Back-office — 2 centres</div>
+      </div>
+    </div>
+    <div class="nodes">
+
+      <div class="section-label">Vue globale</div>
+
+      <div class="node">
+        <div class="node-title">Dashboard consolidé</div>
+        <div class="node-desc">KPIs Paris 10e + 11e · Taux d'occupation par cabine · Affluence par tranche horaire · Alertes · Bloc-notes équipe</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Planning cabines 8h–22h</div>
+        <div class="node-desc">Vue Jour / Semaine · Sélecteur par centre · Export CSV + .ics</div>
+      </div>
+
+      <div class="section-label">Gestion praticiens</div>
+
+      <div class="node">
+        <div class="node-title">Valider un praticien</div>
+        <div class="node-desc">Vérification documents (RC Pro, justificatifs) · Activation du compte · Visible dans l'annuaire</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Suivi des praticiens</div>
+        <div class="node-desc">Filtres : Actifs / En attente / Suspendus / Inactifs ≥45j · Colonnes heures restantes · Fin forfait · Fin assurance</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Forfaits & Paiements</div>
+        <div class="node-desc">Catalogue · Saisie manuelle paiements physiques (espèces / CB) · Import Jalia (.xlsx)</div>
+      </div>
+
+      <div class="section-label">Gestion opérationnelle</div>
+
+      <div class="node">
+        <div class="node-title">Membres & Clients</div>
+        <div class="node-desc">Gestion des comptes clients · Filtres · Historique RDV</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Journal des modifications</div>
+        <div class="node-desc">Traçabilité complète : qui, quand, quoi · Filtrable par action et par acteur</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Casiers</div>
+        <div class="node-desc">Plan visuel P/M/G par centre · Abonnements mensuels · Libération manuelle</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Événements</div>
+        <div class="node-desc">Ateliers, afterworks, portes ouvertes · Jauge d'inscriptions</div>
+      </div>
+
+      <div class="section-label">Analyse & Configuration</div>
+
+      <div class="node">
+        <div class="node-title">Analyse</div>
+        <div class="node-desc">Objectifs vs réalisé · Répartition CA forfaits · Top praticiens · TVA / fiscalité</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node">
+        <div class="node-title">Espace Équipe</div>
+        <div class="node-desc">Procédures internes (ouverture/fermeture, onboarding, urgences) · Remplace Google Docs</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="node terminal">
+        <div class="node-title">Configuration</div>
+        <div class="node-desc">Espaces & cabinets · Tags · Alertes · Règles annulation / paiement · Visites & Adhésions</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Legend -->
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#1f4a3c;box-shadow:0 0 0 1.5px #1f4a3c;"></div>
+    Étape critique — Cœur MVP
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#fff9f0;border:1.5px solid #e8a44a;"></div>
+    Décision / branchement
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#fff8e8;border:1.5px solid #d4a43a;"></div>
+    Parcours B — Réservation manuelle praticien
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#f0f7f3;border:1px solid #c0d4c8;"></div>
+    Étape terminale
+  </div>
+</div>
+
+
+    </div>
+  </section>
+
+  <section class="section vigil-section">
+    <div class="section-inner">
+      <div class="part-label">Partie 4 : points de vigilance</div>
+      <div class="pillar-label">08. Ce qu'il faut garder à l'œil</div>
+      <h2>Trois points à surveiller avant le 15 septembre</h2>
+      <p>Rien de bloquant aujourd'hui, mais ce sont les trois endroits où un retard ou un imprévu aurait le plus d'impact sur la date de lancement.</p>
+      <div class="vigil-grid">
+        <div class="vigil-item">
+          <div class="v-icon">⏳</div>
+          <div>
+            <h4>Marge serrée sur le panel Clients / Grand Public</h4>
+            <p>Il ne démarre que 2 semaines avant le lancement public (du 1<sup>er</sup> au 15 sept.). C'est la partie la plus exposée, entre paiement réel et grand public, et le temps pour corriger un bug critique découvert en première semaine est court.</p>
+          </div>
+        </div>
+        <div class="vigil-item">
+          <div class="v-icon">🔗</div>
+          <div>
+            <h4>Le développeur est le point de passage de chaque étape clé</h4>
+            <p>Cadrage, livrable, itération : tout transite par une seule personne. Un retard à une seule étape se répercute mécaniquement sur toute la suite du calendrier.</p>
+          </div>
+        </div>
+        <div class="vigil-item">
+          <div class="v-icon">🚦</div>
+          <div>
+            <h4>Pas de point de décision go/no-go avant le 15 septembre</h4>
+            <p>Avec trois panels qui se chevauchent et une itération continue en août, un point de bascule formel (autour du 10 septembre) permettrait de décider sereinement de lancer à date ou de glisser de quelques jours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
